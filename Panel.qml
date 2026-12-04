@@ -311,9 +311,12 @@ Panel {
       root.bar.run("omarchy-notification-send -g 󰐷 'Weather radar' 'No radar station for this location yet. Set one in the widget settings, or wait for the forecast to load.'")
       return
     }
-    root.bar.run("mpv --loop-file=inf --no-terminal --force-window=yes"
+    // exec keeps mpv on the PID Hyprland associates with this launch rule.
+    const player = "exec mpv --loop-file=inf --no-terminal --force-window=yes"
       + " --title='Weather Radar " + root.radarStation + "'"
-      + " '" + root.radarUrl + "'")
+      + " '" + root.radarUrl + "'"
+    const launch = "hl.dsp.exec_cmd(" + JSON.stringify(player) + ", { float = true })"
+    root.bar.run("hyprctl dispatch " + Model.shellQuote(launch) + " || " + player)
   }
 
   // NWS asks unauthenticated clients to identify themselves. Plugin identity
