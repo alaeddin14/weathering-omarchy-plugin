@@ -51,7 +51,7 @@ omarchy bar move io.github.howdyitskyle.weathering --section center
 ## Use
 
 Click the pill to open or close the panel. Press Escape to close it.
-Middle-click refreshes; **right-click opens the radar loop** in mpv. Inside the
+Middle-click refreshes; **right-click opens the radar loop** in a floating mpv window. Inside the
 panel, click the location label (top right) to search for a city; pressing
 Escape or committing an empty search returns to automatic IP-based location,
 and the RADAR action beside it opens the same loop as right-click.
