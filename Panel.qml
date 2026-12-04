@@ -312,7 +312,7 @@ Panel {
       return
     }
     // exec keeps mpv on the PID Hyprland associates with this launch rule.
-    const player = "exec mpv --loop-file=inf --no-terminal --force-window=yes"
+    const player = "exec mpv --loop-file=inf --no-terminal --force-window=yes --autofit=85%x80%"
       + " --title='Weather Radar " + root.radarStation + "'"
       + " '" + root.radarUrl + "'"
     const launch = "hl.dsp.exec_cmd(" + JSON.stringify(player) + ", { float = true })"
